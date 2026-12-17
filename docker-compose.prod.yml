@@ -11,6 +11,7 @@ services:
       proxy-net:
         aliases:
           - attendance-nginx
+    restart: unless-stopped
 
   php:
     build: ./docker/php
@@ -19,6 +20,7 @@ services:
     networks:
       - default
       - db-net
+    restart: unless-stopped
 
 networks:
   proxy-net:
