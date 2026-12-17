@@ -6,10 +6,24 @@ services:
       - ./src:/var/www/
     depends_on:
       - php
+    networks:
+      default:
+      proxy-net:
+        aliases:
+          - attendance-nginx
 
   php:
     build: ./docker/php
     volumes:
       - ./src:/var/www/
+    networks:
+      - default
+      - db-net
+
+networks:
+  proxy-net:
+    external: true
+  db-net:
+    external: true
 
 
