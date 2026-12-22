@@ -52,20 +52,20 @@ class AttendanceSeeder extends Seeder
             $month = Carbon::now()->startOfMonth();
             $weekdays = $this->getWeekdaysInMonth($month);
 
-            if($user->id === 1){
+            if ($user->id === 1) {
                 $selected = array_slice($weekdays, 0, 17);
 
-                foreach($selected as $index => $day ) {
-                    if($index < 10) {
+                foreach ($selected as $index => $day) {
+                    if ($index < 10) {
                         $clockIn = '09:00:00';
                         $clockOut = '18:00:00';
-                    } elseif($index < 13) {
+                    } elseif ($index < 13) {
                         $clockIn = '09:00:00';
                         $clockOut = '20:00:00';
-                    } elseif($index < 15) {
+                    } elseif ($index < 15) {
                         $clockIn = '09:30:00';
                         $clockOut = '18:00:00';
-                    } elseif($index < 16) {
+                    } elseif ($index < 16) {
                         $clockIn = '09:00:00';
                         $clockOut = '17:00:00';
                     } else {
@@ -101,7 +101,7 @@ class AttendanceSeeder extends Seeder
         $weekdays = [];
         $current = $month->copy();
         while ($current->month === $month->month) {
-            if ($current->isWeekday()) {
+            if ($current->isWeekday() && $current->lt(Carbon::today())) {
                 $weekdays[] = $current->copy();
             }
             $current->addDay();
